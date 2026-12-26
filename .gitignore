@@ -1,0 +1,8 @@
+data/*
+!data/README.md
+!data/gas_properties.csv
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pkl
+.DS_Store
