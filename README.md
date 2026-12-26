@@ -1,0 +1,70 @@
+# polymer-membrane-ml
+
+**Can physics-guided machine learning predict CO₂/CH₄ membrane selectivity, and rank
+virtual polymer candidates?**
+
+CHEM 452 / CHBE 594, UIUC, Spring 2026. Team of 4 — my contribution: the synthetic-screening
+pipeline (docs/contributions.md).
+
+## Headline result
+
+XGBoost on Morgan fingerprints (RDKit) plus physics descriptors (kinetic diameter, critical
+temperature, polarizability) predicts log-selectivity with **test R² = 0.937**
+(RF baseline 0.935), using **GroupShuffleSplit by polymer SMILES** — 1,513 training samples
+across 545 unique polymers, 383 test samples, **verified zero polymer overlap**.
+Per gas pair: CO₂/CH₄ 0.857, CH₄/N₂ 0.710, CO₂/N₂ 0.624.
+
+A fingerprint-only configuration reaches test R² = 0.828 (CV 0.79 ± 0.10).
+
+Partial Spearman correlations with bootstrap CIs give **mixed** diffusion/solubility
+attribution for all three pairs (overlapping CIs) — see results/mechanism_summary.csv.
+
+The trained model screens virtual libraries B/C/D; top-20 candidates per gas pair in results/.
+
+![parity](figures/parity_plot_xgb_tuned.png)
+
+## Results at a glance
+
+| configuration | model | test R² | CV R² |
+|---|---|---|---|
+| fingerprint-only | XGBoost | 0.828 | 0.792 ± 0.095 |
+| fingerprint-only | RF | 0.820 | 0.788 ± 0.089 |
+| physics-guided | XGBoost tuned | 0.937 | 0.938 ± 0.015 |
+
+## Data (not stored in this repo)
+
+See docs/data_sources.md and data/README.md. Only gas_properties.csv is committed.
+
+## Methods
+
+Morgan fingerprints + per-gas physical descriptors; XGBoost vs random forest;
+GroupShuffleSplit by SMILES (leakage check asserted); RandomizedSearchCV tuning on training
+only; partial Spearman with bootstrap CIs; whole-dataset refit → virtual screening. Seed = 42.
+
+## Run it
+
+```bash
+conda create -n membranes python=3.11 -y && conda activate membranes
+pip install -r requirements.txt
+# place data files per data/README.md, then run notebooks 01 → 04 in order
+```
+
+## Repo map
+
+| path | contents |
+|---|---|
+| notebooks/01–04 | dataset build → fingerprint baseline → physics model + screening → mechanism |
+| results/ | metrics, CV folds, top-20 candidates, mechanism summary |
+| figures/ | parity, model comparison, feature importance |
+| report/final_report.pdf | written report |
+| docs/ | data provenance, team contributions, AI disclosure |
+
+## Caveats
+
+- Selectivity (a ratio) is easier to predict than absolute permeability.
+- Screening hits are hypotheses: synthesizability, film formation and aging unassessed.
+- Mechanism attribution is correlational; CIs overlap for all pairs.
+
+## License
+
+Code: MIT. Data not included; remains under original sources' terms.
