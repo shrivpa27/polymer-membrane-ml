@@ -3,21 +3,20 @@
 **Can physics-guided machine learning predict CO₂/CH₄ membrane selectivity, and rank
 virtual polymer candidates?**
 
-CHEM 452 / CHBE 594, UIUC, Spring 2026. Team of 4 — my contribution: the synthetic-screening
-pipeline (docs/contributions.md).
+Final project, CHEM 452 / CHBE 594(Data Science for Chemistry and Engineering), UIUC, Spring 2026
 
-## Headline result
+## Final result
 
 XGBoost on Morgan fingerprints (RDKit) plus physics descriptors (kinetic diameter, critical
 temperature, polarizability) predicts log-selectivity with **test R² = 0.937**
-(RF baseline 0.935), using **GroupShuffleSplit by polymer SMILES** — 1,513 training samples
-across 545 unique polymers, 383 test samples, **verified zero polymer overlap**.
+(RF baseline 0.935), using **GroupShuffleSplit by polymer SMILES**. Performed over 1,513 training samples
+across 545 unique polymers and 383 test samples, with a **verified zero polymer overlap**.
 Per gas pair: CO₂/CH₄ 0.857, CH₄/N₂ 0.710, CO₂/N₂ 0.624.
 
 A fingerprint-only configuration reaches test R² = 0.828 (CV 0.79 ± 0.10).
 
 Partial Spearman correlations with bootstrap CIs give **mixed** diffusion/solubility
-attribution for all three pairs (overlapping CIs) — see results/mechanism_summary.csv.
+attribution for all three pairs (overlapping CIs): see results/mechanism_summary.csv.
 
 The trained model screens virtual libraries B/C/D; top-20 candidates per gas pair in results/.
 
@@ -61,9 +60,9 @@ pip install -r requirements.txt
 
 ## Caveats
 
-- Selectivity (a ratio) is easier to predict than absolute permeability.
-- Screening hits are hypotheses: synthesizability, film formation and aging unassessed.
-- Mechanism attribution is correlational; CIs overlap for all pairs.
+- Selectivity is easier to predict than absolute permeability
+- Screening hits are in silico predictions; synthesizability, membrane processability, and physical aging require experimental validation
+- Mechanism attribution is correlational; CIs overlap for all pairs
 
 ## License
 
