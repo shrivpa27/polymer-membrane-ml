@@ -1,6 +1,3 @@
-# AI-assistance disclosure
-CHEM 452 / CHBE 594, Spring 2026. Tool: Google Antigravity.
-
 ## What was AI-assisted
 Skeleton code for the synthetic-screening pipeline: loading the hypothetical libraries,
 RDKit SMILES validation, Morgan featurization + gas-descriptor merging, and the
