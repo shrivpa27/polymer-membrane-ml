@@ -11,14 +11,14 @@ XGBoost on Morgan fingerprints (RDKit) plus physics descriptors (kinetic diamete
 temperature, polarizability) predicts log-selectivity with **test R² = 0.937**
 (RF baseline 0.935), using **GroupShuffleSplit by polymer SMILES**. Performed over 1,513 training samples
 across 545 unique polymers and 383 test samples, with a **verified zero polymer overlap**.
-Per gas pair: CO₂/CH₄ 0.857, CH₄/N₂ 0.710, CO₂/N₂ 0.624.
+Per gas pair: CO₂/CH₄ with 0.857, CH₄/N₂ with 0.710, CO₂/N₂ with 0.624.
 
 A fingerprint-only configuration reaches test R² = 0.828 (CV 0.79 ± 0.10).
 
 Partial Spearman correlations with bootstrap CIs give **mixed** diffusion/solubility
 attribution for all three pairs (overlapping CIs): see results/mechanism_summary.csv.
 
-The trained model screens virtual libraries B/C/D; top-20 candidates per gas pair in results/.
+The trained model screens virtual libraries B/C/D. The top-20 candidates per gas pair are stored in the results directory.
 
 ![parity](figures/parity_plot_xgb_tuned.png)
 
