@@ -13,7 +13,9 @@ temperature, polarizability) predicts log-selectivity with **test R² = 0.937**
 across 545 unique polymers and 383 test samples, with a **verified zero polymer overlap**.
 Per gas pair: CO₂/CH₄ with 0.857, CH₄/N₂ with 0.710, CO₂/N₂ with 0.624.
 
-A fingerprint-only configuration reaches test R² = 0.828 (CV 0.79 ± 0.10).
+A fingerprint-only ablation reaches just test R² = 0.048 (XGBoost) / 0.055 (RF). 
+Adding gas-physics descriptors lifts the physics-guided train/test model to R² = 0.828
+(CV 0.79 ± 0.10), and the whole-dataset refit to 0.937.
 
 Partial Spearman correlations with bootstrap CIs give **mixed** diffusion/solubility
 attribution for all three pairs (overlapping CIs): see results/mechanism_summary.csv.
