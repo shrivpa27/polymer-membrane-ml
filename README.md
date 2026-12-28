@@ -26,9 +26,12 @@ The trained model screens virtual libraries B/C/D. The top-20 candidates per gas
 
 | configuration | model | test R² | CV R² |
 |---|---|---|---|
-| fingerprint-only | XGBoost | 0.828 | 0.792 ± 0.095 |
-| fingerprint-only | RF | 0.820 | 0.788 ± 0.089 |
-| physics-guided | XGBoost tuned | 0.937 | 0.938 ± 0.015 |
+| fingerprint-only (ablation) | XGBoost | 0.048 | -- |
+| fingerprint-only (ablation) | RF | 0.055 | -- |
+| physics-guided (train/test) | XGBoost | 0.828 | 0.792 ± 0.095 |
+| physics-guided (train/test) | RF | 0.820 | 0.788 ± 0.089 |
+| physics-guided (whole-dataset refit) | XGB tuned | 0.937 | 0.938 ± 0.015 |
+
 
 ## Data (not stored in this repo)
 
