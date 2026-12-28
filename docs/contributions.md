@@ -1,4 +1,4 @@
-# Contributions — CHEM 452 / CHBE 594, Spring 2026 (team of 4)
+# Contributions — Distribution of work between team of 4
 
 | member | role |
 |---|---|
