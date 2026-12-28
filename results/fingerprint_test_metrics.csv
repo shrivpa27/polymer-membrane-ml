@@ -1,0 +1,2 @@
+model,R2,RMSE,MAE
+XGBoost,0.8282,0.1858,0.1102
