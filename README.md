@@ -3,7 +3,7 @@
 **Can physics-guided machine learning predict CO₂/CH₄ membrane selectivity, and rank
 virtual polymer candidates?**
 
-Final project, CHEM 452 / CHBE 594(Data Science for Chemistry and Engineering), UIUC, Spring 2026
+Final project for CHEM 452 / CHBE 594(Data Science for Chemistry and Engineering), UIUC, Spring 2026
 
 ## Final result
 
